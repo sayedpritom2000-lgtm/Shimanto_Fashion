@@ -1,0 +1,20 @@
+[
+  {
+    "id": "USR-ADMIN",
+    "name": "Sayed Jasim Uddin (Admin)",
+    "email": "sayedjasimuddin.gmc@gmail.com",
+    "passwordHash": "1bf572127912b5182b4f664ea2959b1c:351fe81cb7072c016844f854db7db364397054d9982edf615a32a27b6061b5492c060e37424ff32ccc45662ab441d31972aac4c852149a1084d129163f6d5f41",
+    "role": "admin",
+    "provider": "email",
+    "createdAt": "2026-12-11T06:31:32.124Z"
+  },
+  {
+    "id": "USR-MXIMJL04",
+    "name": "Sayed Pritom",
+    "email": "sayedpritom.2000@gmail.com",
+    "passwordHash": "",
+    "role": "customer",
+    "provider": "google",
+    "createdAt": "2026-12-11T06:48:03.604Z"
+  }
+]

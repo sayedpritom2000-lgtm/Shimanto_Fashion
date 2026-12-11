@@ -1,0 +1,12 @@
+{
+  "name": "simanto-fashion-v3",
+  "version": "3.0.0",
+  "description": "Simanto Fashion V3 \u2014 Luxury Boutique Storefront with Auth, Strict Single-Admin CMS & Auto-Email Orders",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Simanto Fashion \u2014 Uttara, Dhaka",
+  "license": "ISC"
+}

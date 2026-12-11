@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simanto Fashion — Exclusive Boutique | Uttara, Dhaka</title>
+  <meta name="description" content="Simanto Fashion — Exclusive embroidered three-piece boutique collection in Uttara, Dhaka. Order online with nationwide home delivery.">
+
+  <!-- Editorial Fashion Serif + Sleek Sans + Crisp Bangla -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Hind+Siliguri:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Official Google Identity Services (Auto-activates when Google Client ID is set in Admin Panel) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+</head>
+<body>
+
+  <!-- Top Champagne Announcement Ribbon -->
+  <div class="announcement-bar" id="announcementText">
+    EXCLUSIVE SIGNATURE COLLECTION &bull; ORDER NOW &bull; NATIONWIDE HOME DELIVERY
+  </div>
+
+  <!-- ======================================================================
+       LUXURY BOUTIQUE HEADER (CHROME SCRIPT EMBLEM + LOGIN + ADMIN BUTTON)
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand-lockup" aria-label="Simanto Fashion Home">
+        <img src="assets/images/simanto-logo-emblem.png?v=4" alt="Simanto Fashion Emblem" class="brand-lockup__emblem">
+        <div class="brand-lockup__text">
+          <span class="brand-lockup__name" id="brandNameNav">SIMANTO FASHION</span>
+          <span class="brand-lockup__sub" id="brandSubNav">EXCLUSIVE BOUTIQUE &bull; UTTARA, DHAKA</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="navbar__links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#lookbook">How To Order</a></li>
+          <li><a href="#order">Order Now</a></li>
+          <li><a href="#showroom">Showroom</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search Collection" title="Search Designs">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="openBagBtn" aria-label="Shopping Cart" title="Open Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="bag-badge" id="bagCount">0</span>
+        </button>
+
+        <!-- STRICT ADMIN BUTTON (Visible ONLY when logged in as sayedjasimuddin.gmc@gmail.com) -->
+        <button type="button" class="admin-nav-btn" id="openAdminBtn" style="display:none;">
+          &#9881; Admin Panel
+        </button>
+
+        <!-- Login Button (When Logged Out) -->
+        <button type="button" class="auth-pill" id="openAuthBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Login</span>
+        </button>
+
+        <!-- Logged-In User Dropdown -->
+        <div class="user-menu-wrap" id="userMenuWrap" style="display:none;">
+          <button type="button" class="auth-pill" id="userMenuBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="navUserName">Account</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown__head">
+              <div style="font-weight:600; font-size:0.88rem; color:var(--ink-950);" id="ddUserName"></div>
+              <div style="font-size:0.74rem; color:var(--ink-600); word-break:break-all;" id="ddUserEmail"></div>
+              <span class="user-dropdown__role" id="ddUserRole">Customer</span>
+            </div>
+            <button type="button" class="user-dropdown__item" id="ddAdminBtn" style="display:none; color:var(--plum-900); font-weight:600;">&#9881; Admin Dashboard</button>
+            <button type="button" class="user-dropdown__item" id="ddOrdersBtn">&#128230; My Orders</button>
+            <button type="button" class="user-dropdown__item" id="ddLogoutBtn" style="color:#b42318;">&#8594; Logout</button>
+          </div>
+        </div>
+
+        <a href="tel:+8801750812283" class="call-pill" id="navCallLink" title="Call Simanto Fashion">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span id="navCallText">Call: 01750-812283</span>
+        </a>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open Menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container search-drawer__inner">
+        <input type="search" id="dressSearchInput" placeholder="Search by design code (SF-101), color (Blush Pink, Lavender, Cobalt)...">
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <button type="button" id="mobClose" aria-label="Close Menu" style="position:absolute;top:20px;right:20px;width:42px;height:42px;font-size:2rem;color:var(--ink-950);">&times;</button>
+    <a href="#home">Home</a>
+    <a href="#collection">Collection</a>
+    <a href="#lookbook">How To Order</a>
+    <a href="#order">Order Now</a>
+    <a href="#showroom">Showroom</a>
+    <div class="mobile-drawer__actions">
+      <button type="button" class="admin-nav-btn" id="mobAdminBtn" style="display:none; padding:10px 20px;">&#9881; Admin Panel</button>
+      <button type="button" class="btn btn-outline" id="mobOrdersBtn" style="display:none; padding:10px 18px;">My Orders</button>
+      <a href="tel:+8801718050056" class="btn btn-outline" id="mobCallLink" style="padding:10px 18px;">Call Showroom</a>
+      <a href="https://wa.me/8801718050056" target="_blank" rel="noopener" class="btn btn-plum" id="mobWaLink" style="padding:10px 18px;">WhatsApp Us</a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       1. FULL-BLEED EDITORIAL SPLIT HERO (BRIGHT MANNEQUIN SHOWCASE)
+       ====================================================================== -->
+  <section class="hero-split" id="home">
+    <div class="hero-left">
+      <div class="gold-status-pill">&#9733; SIGNATURE COLLECTION &bull; ORDER NOW</div>
+
+      <h1 class="hero-title" id="heroTitle">
+        The Signature Edit<br>Pearl White &amp; Cobalt Blue Embroidered 3-Piece
+      </h1>
+
+      <p class="hero-design-meta" id="heroMeta">
+        Design: SF-101 &bull; Premium Handcrafted Cotton Lawn &amp; Silk Dupatta
+      </p>
+
+      <div class="hero-price-row" id="heroPriceRow"></div>
+
+      <div class="hero-bn-box" id="heroBanglaQuote">
+        “পছন্দ হয়ে গেলে দেরি করবেন না, কারণ সুন্দর জিনিসের জন্য অপেক্ষা করা ঠিক নয়!”
+      </div>
+
+      <p class="hero-desc" id="heroDesc">
+        Our signature white &amp; cobalt blue embroidered three-piece set featuring dense royal blue floral threadwork, handcrafted scalloped lace, and an exquisite botanical dupatta.
+      </p>
+
+      <div class="hero-chips" id="heroChips"></div>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-plum" id="heroOrderBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          Order Now
+        </button>
+
+        <a href="https://wa.me/8801750812283" target="_blank" rel="noopener" class="btn btn-outline" id="heroWaBtn">
+          Inquire on WhatsApp
+        </a>
+
+        <button type="button" class="btn-link" id="heroViewDetailsBtn">View Details</button>
+      </div>
+
+      <p class="hero-showroom-line">
+        <strong>Showroom:</strong> <span id="heroShowroomAddr">Shop # 340, 341, Level # 3, Tropical Alauddin Tower, Sector # 03, Uttara, Dhaka-1230</span>
+      </p>
+
+      <!-- Related Signature Designs Switcher -->
+      <div class="related-strip">
+        <div class="related-strip__label">Explore Signature Designs</div>
+        <div class="related-row">
+          <div class="related-cards" id="relatedCards"></div>
+          <button type="button" class="related-next-btn" id="relatedNextBtn" aria-label="Next Designs">&#8250;</button>
+        </div>
+        <div class="related-dots" id="relatedDots"></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img id="heroRightImg" src="assets/images/mannequin-sf-101.jpg?v=3" alt="Simanto Fashion Signature Dress">
+      <span class="hero-photo-caption" id="heroPhotoCaption">Showroom Mannequin Display &bull; SF-101</span>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. SIGNATURE 8-DRESS BOUTIQUE COLLECTION (BRIGHT & ORDER READY)
+       ====================================================================== -->
+  <section class="section-pad" id="collection">
+    <div class="container">
+      <div class="collection-header">
+        <div>
+          <span class="eyebrow">Boutique Showcase</span>
+          <h2 class="section-title">Signature <em>Embroidered Dresses</em></h2>
+          <p class="section-sub">
+            Click any dress to inspect embroidery details, select your size, add to cart, or order directly for nationwide delivery.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab is-active" data-cat="all">All Dresses (8)</button>
+          <button type="button" class="filter-tab" data-cat="white-pastel">White &amp; Pastel</button>
+          <button type="button" class="filter-tab" data-cat="festive-brights">Festive Brights</button>
+          <button type="button" class="filter-tab" data-cat="earth-royal">Earth &amp; Royal</button>
+        </div>
+      </div>
+
+      <div class="dress-grid" id="dressGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. HOW TO ORDER
+       ====================================================================== -->
+  <section class="section-pad lookbook-section" id="lookbook">
+    <div class="container">
+      <span class="eyebrow">The Boutique Experience</span>
+      <h2 class="section-title">Effortless <em>Boutique Ordering</em></h2>
+
+      <div class="lookbook-grid">
+        <article class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3>Choose Your Signature Piece</h3>
+          <p>Explore our embroidered 3-piece collection, check transparent BDT pricing, and pick Unstitched or tailored sizes (S–XXL).</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3>Confirm Your Order Details</h3>
+          <p>Submit your delivery details below — orders are automatically emailed directly to our Admin desk and logged instantly.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3>Fast Delivery or Uttara Pickup</h3>
+          <p>Enjoy fast home delivery inside &amp; outside Dhaka or visit our Tropical Alauddin Tower (Level # 3) showroom in Uttara.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. ORDER FORM & SHOWROOM DETAILS
+       ====================================================================== -->
+  <section class="section-pad order-section" id="order">
+    <div class="container">
+      <span class="eyebrow">Direct Order Desk</span>
+      <h2 class="section-title">Place Your <em>Order</em></h2>
+      <p class="section-sub">
+        Enter your contact and delivery information below to confirm your Simanto Fashion order.
+      </p>
+
+      <div class="order-grid" id="showroom">
+        <aside class="showroom-card">
+          <div class="brand-lockup" style="margin-bottom:16px;">
+            <img src="assets/images/simanto-logo-emblem.png?v=4" alt="Simanto Fashion Emblem" class="brand-lockup__emblem" style="height:40px;">
+            <div class="brand-lockup__text">
+              <span class="brand-lockup__name" id="brandNameShowroom" style="font-size:1.1rem;">SIMANTO FASHION</span>
+              <span class="brand-lockup__sub">EXCLUSIVE BOUTIQUE &bull; UTTARA</span>
+            </div>
+          </div>
+
+          <p style="font-size:0.92rem; color:var(--ink-600);">
+            Visit our Uttara Sector # 03 showroom or connect directly via phone, WhatsApp, or Facebook for immediate assistance.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <small>Showroom Address</small>
+                <p id="showroomAddrText">Shop # 340, 341, Level # 3, Tropical Alauddin Tower, Sector # 03, Uttara, Dhaka-1230</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <small>Hotline &amp; WhatsApp</small>
+                <a href="tel:+8801750812283" id="showroomPhoneLink">+88 01750-812283</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <small>Order &amp; Admin Email</small>
+                <a href="mailto:sayedjasimuddin.gmc@gmail.com" id="showroomEmailLink">sayedjasimuddin.gmc@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="https://wa.me/8801750812283?text=Hello%20Simanto%20Fashion%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-plum" id="showroomWaBtn" style="flex:1;">WhatsApp Us</a>
+            <a href="https://www.facebook.com/megha.fasionworld42" target="_blank" rel="noopener" class="btn btn-outline" id="showroomFbBtn">Facebook Page</a>
+          </div>
+        </aside>
+
+        <form class="order-form-card" id="orderForm">
+          <h3 style="font-family:var(--font-serif); font-size:2rem; font-weight:600; color:var(--ink-950); margin-bottom:6px;">Customer Order Form</h3>
+          <p style="font-size:0.88rem; color:var(--ink-600); margin-bottom:20px;">
+            Orders are automatically emailed to <strong id="orderAdminEmailLabel">sayedjasimuddin.gmc@gmail.com</strong> for instant confirmation.
+          </p>
+
+          <div class="selected-summary" id="selectedSummary"></div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="orderName">Full Name *</label>
+              <input type="text" id="orderName" required placeholder="e.g., Nusrat Jahan">
+            </div>
+
+            <div class="form-field">
+              <label for="orderPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="orderPhone" required placeholder="017XX-XXXXXX">
+            </div>
+
+            <div class="form-field">
+              <label for="orderEmail">Email (Optional)</label>
+              <input type="email" id="orderEmail" placeholder="name@example.com">
+            </div>
+
+            <div class="form-field">
+              <label for="orderZone">Delivery Option *</label>
+              <select id="orderZone"></select>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="orderDress">Select Dress (If not using Cart)</label>
+              <select id="orderDress"></select>
+            </div>
+
+            <div class="form-field">
+              <label for="orderSize">Size / Fit</label>
+              <select id="orderSize">
+                <option value="Unstitched">Unstitched (Free Size 3-Piece)</option>
+                <option value="S">Small (S — Body 36")</option>
+                <option value="M">Medium (M — Body 38–40")</option>
+                <option value="L">Large (L — Body 42")</option>
+                <option value="XL">Extra Large (XL — Body 44")</option>
+                <option value="XXL">Double Extra Large (XXL — Body 46")</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="orderQty">Quantity</label>
+              <input type="number" id="orderQty" min="1" max="20" value="1">
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="orderAddress">Full Delivery Address *</label>
+              <textarea id="orderAddress" rows="2" required placeholder="House #, Road #, Sector / Area, Thana, District..."></textarea>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="orderNote">Additional Note (Optional)</label>
+              <textarea id="orderNote" rows="2" placeholder="Tailoring preference, delivery time, or questions..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-plum" style="width:100%; padding:15px; margin-top:6px;">
+            Confirm Order Now
+          </button>
+
+          <div class="order-success-box" id="orderSuccessBox"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" style="margin-bottom:14px;">
+            <img src="assets/images/simanto-logo-emblem.png?v=4" alt="Simanto Fashion Emblem" class="brand-lockup__emblem" style="height:40px;">
+            <div class="brand-lockup__text">
+              <span class="brand-lockup__name" id="brandNameFooter" style="font-size:1.1rem;">SIMANTO FASHION</span>
+              <span class="brand-lockup__sub">EXCLUSIVE BOUTIQUE &bull; UTTARA, DHAKA</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem; color:var(--ink-600); max-width:340px;">
+            Curated embroidered three-piece collections crafted for elegance and comfort. Nationwide home delivery &amp; Uttara showroom pickup available.
+          </p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Signature Edit</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#lookbook">How To Order</a></li>
+            <li><a href="#order">Order Now</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Uttara Showroom</h4>
+          <p id="footerAddrText" style="font-size:0.9rem; color:var(--ink-600);">
+            Shop # 340, 341, Level # 3, Tropical Alauddin Tower, Sector # 03, Uttara, Dhaka-1230
+          </p>
+          <p style="margin-top:10px; font-size:0.9rem; color:var(--ink-950);">
+            <strong>Phone:</strong> <a href="tel:+8801750812283" id="footerPhoneLink" style="color:var(--plum-900);">01750-812283</a><br>
+            <strong>Email:</strong> <span id="footerEmailText">sayedjasimuddin.gmc@gmail.com</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Simanto Fashion. All rights reserved.</span>
+        <span>Tropical Alauddin Tower, Sector # 03, Uttara, Dhaka-1230</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODALS: QUICK-VIEW, CART DRAWER, LOGIN/GOOGLE AUTH, MY ORDERS, ADMIN CMS
+       ====================================================================== -->
+
+  <!-- Dress Quick-View Modal -->
+  <div class="modal-backdrop" id="quickViewModal" role="dialog" aria-modal="true" aria-label="Dress Details">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeQuickView" aria-label="Close">&times;</button>
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div class="bag-drawer-backdrop" id="bagBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Cart">
+    <div class="bag-drawer__head">
+      <h3 style="font-family:var(--font-serif); font-size:1.65rem; font-weight:600; color:var(--ink-950);">Shopping Cart</h3>
+      <button type="button" id="closeBagBtn" style="font-size:1.5rem; color:var(--ink-950);">&times;</button>
+    </div>
+    <div class="bag-drawer__items" id="bagItems"></div>
+    <div class="bag-drawer__foot">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-weight:600; color:var(--ink-950);">
+        <span>Subtotal:</span>
+        <span id="bagSubtotalText" style="font-size:1.15rem; color:var(--plum-900);">৳ 0</span>
+      </div>
+      <div id="bagDeliveryNote" style="font-size:0.78rem; color:var(--ink-600); margin-bottom:14px;">
+        Delivery Charge: Inside Dhaka ৳ 80 &bull; Outside Dhaka ৳ 150
+      </div>
+      <button type="button" class="btn btn-plum" id="bagCheckoutBtn" style="width:100%;">Proceed To Checkout</button>
+    </div>
+  </aside>
+
+  <!-- LOGIN / GOOGLE AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-label="Account Login">
+    <div class="modal-dialog auth-dialog">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close">&times;</button>
+      <span class="eyebrow" style="margin-bottom:6px;">Account Access</span>
+      <h2 style="font-family:var(--font-serif); font-size:2rem; font-weight:600; color:var(--ink-950);">Welcome to Simanto Fashion</h2>
+      <p style="font-size:0.84rem; color:var(--ink-600); margin-top:4px;">Sign in with Google or Email to track orders. Store Admin panel unlocks exclusively for the Admin email.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab is-active" data-auth-mode="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+
+      <div class="auth-error" id="authErrorBox"></div>
+
+      <!-- Official Google OAuth Sign-In Button -->
+      <button type="button" class="google-btn" id="googleSignInBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="auth-divider">or continue with email</div>
+
+      <form id="authForm">
+        <div class="form-field" id="authNameGroup" style="display:none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="Your Full Name">
+        </div>
+        <div class="form-field">
+          <label for="authEmail">Email Address *</label>
+          <input type="email" id="authEmail" required placeholder="name@gmail.com">
+        </div>
+        <div class="form-field">
+          <label for="authPassword">Password *</label>
+          <input type="password" id="authPassword" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-plum" id="authSubmitBtn" style="width:100%; padding:13px; margin-top:4px;">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOMER MY ORDERS MODAL -->
+  <div class="modal-backdrop" id="myOrdersModal" role="dialog" aria-modal="true" aria-label="My Orders">
+    <div class="modal-dialog myorders-dialog">
+      <button type="button" class="modal-close" id="closeMyOrders" aria-label="Close">&times;</button>
+      <span class="eyebrow" style="margin-bottom:6px;">Order History</span>
+      <h2 style="font-family:var(--font-serif); font-size:2rem; font-weight:600; color:var(--ink-950); margin-bottom:18px;">My Orders</h2>
+      <div id="myOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- STRICT ADMIN CMS DASHBOARD MODAL (ONLY FOR sayedjasimuddin.gmc@gmail.com) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+    <div class="modal-dialog admin-dialog">
+      <div class="admin-header">
+        <div>
+          <small style="font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-300);">Authorized Admin: sayedjasimuddin.gmc@gmail.com</small>
+          <h2>Simanto Fashion — Admin Control</h2>
+        </div>
+        <button type="button" id="closeAdminModal" style="width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.16); color:#fff; font-size:1.4rem;">&times;</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab is-active" data-admin-tab="dresses">1. Dresses &amp; Prices</button>
+        <button type="button" class="admin-tab" data-admin-tab="store">2. Store Name &amp; Info</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">3. Customer Orders</button>
+        <button type="button" class="admin-tab" data-admin-tab="security">4. Password &amp; Export</button>
+      </div>
+
+      <div class="admin-body">
+        <!-- PANE 1: DRESSES & PRICES -->
+        <div class="admin-pane is-active" id="adminPane-dresses">
+          <div class="admin-editor-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h3 id="adminEditorHeading" style="font-family:var(--font-serif); font-size:1.6rem; color:var(--plum-950);">Add New Dress</h3>
+              <button type="button" class="btn btn-outline" id="admDressCancelBtn" style="padding:7px 14px; font-size:0.7rem;">+ New Dress</button>
+            </div>
+            <form id="admDressForm">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label>Design Code *</label>
+                  <input type="text" id="admDressCode" required placeholder="SF-109">
+                </div>
+                <div class="form-field">
+                  <label>Dress Name *</label>
+                  <input type="text" id="admDressName" required placeholder="e.g., Ivory Pearl Embroidered 3-Piece">
+                </div>
+                <div class="form-field">
+                  <label>Price (BDT) *</label>
+                  <input type="number" id="admDressPrice" required min="0" placeholder="3450">
+                </div>
+                <div class="form-field">
+                  <label>Original / Compare Price (BDT)</label>
+                  <input type="number" id="admDressOldPrice" min="0" placeholder="3950">
+                </div>
+                <div class="form-field">
+                  <label>Category</label>
+                  <select id="admDressCategory">
+                    <option value="white-pastel">White &amp; Pastel</option>
+                    <option value="festive-brights">Festive Brights</option>
+                    <option value="earth-royal">Earth &amp; Royal</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Stock Status</label>
+                  <select id="admDressStatus">
+                    <option value="In Stock">In Stock</option>
+                    <option value="Limited Stock">Limited Stock</option>
+                    <option value="Sold Out">Sold Out</option>
+                    <option value="Coming Soon">Coming Soon</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Color</label>
+                  <input type="text" id="admDressColor" placeholder="Pearl White &amp; Cobalt">
+                </div>
+                <div class="form-field">
+                  <label>Sizes (comma separated)</label>
+                  <input type="text" id="admDressSizes" placeholder="Unstitched, S, M, L, XL, XXL">
+                </div>
+                <div class="form-field form-field--full">
+                  <label>Fabric Details</label>
+                  <input type="text" id="admDressFabric" placeholder="Premium Cotton Lawn &amp; Silk Dupatta">
+                </div>
+                <div class="form-field form-field--full">
+                  <label>Set Includes</label>
+                  <input type="text" id="admDressIncludes" placeholder="Embroidered Kameez + Dupatta + Salwar">
+                </div>
+                <div class="form-field form-field--full">
+                  <label>Description</label>
+                  <textarea id="admDressDesc" rows="2"></textarea>
+                </div>
+                <div class="form-field">
+                  <label>Upload New Dress / Mannequin Photo</label>
+                  <input type="file" id="admDressImgFile" accept="image/*">
+                </div>
+                <div class="form-field">
+                  <label>Or Image Path / URL</label>
+                  <input type="text" id="admDressImgUrl" placeholder="assets/images/dress-2.jpg">
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:16px; margin-top:8px;">
+                <img id="admDressPreview" src="" alt="Preview" style="display:none; width:64px; height:80px; object-fit:cover; border-radius:8px; border:1px solid var(--border);">
+                <button type="submit" class="btn btn-plum">Save Dress Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <h4 style="font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-700);">All Dresses in Store (Click Edit to Customize)</h4>
+          <div class="admin-dress-list" id="adminDressList"></div>
+        </div>
+
+        <!-- PANE 2: STORE NAME & SETTINGS -->
+        <div class="admin-pane" id="adminPane-store">
+          <form id="admStoreForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Store Name</label>
+                <input type="text" id="admStoreName" required>
+              </div>
+              <div class="form-field">
+                <label>Header Subtitle</label>
+                <input type="text" id="admStoreSubtitle">
+              </div>
+              <div class="form-field form-field--full">
+                <label>Top Announcement Ribbon Text</label>
+                <input type="text" id="admStoreAnnouncement">
+              </div>
+              <div class="form-field form-field--full">
+                <label>Bangla Tagline Quote</label>
+                <input type="text" id="admStoreBangla">
+              </div>
+              <div class="form-field">
+                <label>Hotline / WhatsApp Number</label>
+                <input type="text" id="admStorePhone">
+              </div>
+              <div class="form-field">
+                <label>Order Notification Email (Admin)</label>
+                <input type="email" id="admStoreEmail">
+              </div>
+              <div class="form-field">
+                <label>Inside Dhaka Delivery Fee (BDT)</label>
+                <input type="number" id="admDeliveryIn" min="0">
+              </div>
+              <div class="form-field">
+                <label>Outside Dhaka Delivery Fee (BDT)</label>
+                <input type="number" id="admDeliveryOut" min="0">
+              </div>
+              <div class="form-field form-field--full">
+                <label>Showroom Address</label>
+                <textarea id="admStoreAddress" rows="2"></textarea>
+              </div>
+              <div class="form-field form-field--full">
+                <label>Optional: Google OAuth Client ID (For Official 1-Click Google Popup)</label>
+                <input type="text" id="admGoogleClientId" placeholder="1234567890-xxxx.apps.googleusercontent.com">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-plum" style="margin-top:8px;">Save All Store Settings</button>
+          </form>
+        </div>
+
+        <!-- PANE 3: ALL CUSTOMER ORDERS -->
+        <div class="admin-pane" id="adminPane-orders">
+          <p style="font-size:0.88rem; color:var(--ink-600); margin-bottom:16px;">Every order placed on your website is saved here AND automatically emailed to <strong>sayedjasimuddin.gmc@gmail.com</strong>.</p>
+          <div id="adminOrdersList"></div>
+        </div>
+
+        <!-- PANE 4: PASSWORD & EXPORT -->
+        <div class="admin-pane" id="adminPane-security">
+          <div class="admin-editor-box">
+            <h3 style="font-family:var(--font-serif); font-size:1.55rem; color:var(--plum-950); margin-bottom:12px;">Change Admin Password (sayedjasimuddin.gmc@gmail.com)</h3>
+            <form id="admPasswordForm" style="max-width:440px;">
+              <div class="form-field">
+                <label>Current Admin Password *</label>
+                <input type="password" id="admCurrPass" required placeholder="Default: Admin@2026">
+              </div>
+              <div class="form-field">
+                <label>New Admin Password (min 6 chars) *</label>
+                <input type="password" id="admNewPass" required minlength="6">
+              </div>
+              <button type="submit" class="btn btn-plum">Update Admin Password</button>
+            </form>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px;">
+            <button type="button" class="btn btn-gold" id="admExportDataBtn">Download Updated data.js (For Netlify)</button>
+            <button type="button" class="btn btn-outline" id="admResetDefaultsBtn" style="color:#b42318; border-color:#b42318;">Reset Catalog To Defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Social Buttons (Facebook + WhatsApp) -->
+  <div class="floating-social-stack">
+    <a
+      href="https://www.facebook.com/megha.fasionworld42"
+      id="floatingFbBtn"
+      class="facebook-fab"
+      target="_blank"
+      rel="noopener"
+      aria-label="Simanto Fashion Facebook Page"
+      title="Facebook Page">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.4V13h2.7v8h3.4z"/></svg>
+    </a>
+    <a
+      href="https://wa.me/8801750812283?text=Hello%20Simanto%20Fashion%2C%20I%20would%20like%20to%20order%20a%20dress."
+      id="floatingWaBtn"
+      class="whatsapp-fab"
+      target="_blank"
+      rel="noopener"
+      aria-label="WhatsApp Simanto Fashion"
+      title="WhatsApp: 01750-812283">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js?v=11"></script>
+  <script src="assets/js/app.js?v=11"></script>
+</body>
+</html>
